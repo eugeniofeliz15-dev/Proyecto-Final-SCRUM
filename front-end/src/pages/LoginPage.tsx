@@ -85,10 +85,9 @@ export default function LoginPage() {
 
       iniciarSesion(access_token, usuario);
 
-      navigate(
-        usuario.rol === 'EMPLEADO' ? '/mis-solicitudes' : '/dashboard',
-        { replace: true },
-      );
+      navigate(usuario.rol === 'EMPLEADO' ? '/mis-solicitudes' : '/dashboard', {
+        replace: true,
+      });
     } catch (error) {
       setRequestError(getLoginError(error));
     }
@@ -174,6 +173,40 @@ export default function LoginPage() {
               Ingresa tus datos para continuar a tu espacio de trabajo.
             </p>
           </div>
+          <section className="p-6 max-w-md mx-auto">
+            <details className="bg-white border border-gray-300 rounded-lg shadow-sm">
+              <summary className="cursor-pointer px-4 py-2 font-medium text-blue-600 hover:bg-gray-50 rounded-lg select-none">
+                Mostrar credenciales
+              </summary>
+              <div className="px-4 py-3 border-t border-gray-200 text-sm text-gray-700 space-y-1">
+                <p>
+                  <span className="font-semibold">Rol:</span> ADMIN
+                </p>
+                <p>
+                  <span className="font-semibold">Correo:</span>
+                  admin@helpdesk.com
+                </p>
+                <p>
+                  <span className="font-semibold">Rol:</span> AGENTE
+                </p>
+                <p>
+                  <span className="font-semibold">Correo:</span>
+                  luis.agente@helpdesk.com
+                </p>
+                                <p>
+                  <span className="font-semibold">Rol:</span> EMPLEADO
+                </p>
+                <p>
+                  <span className="font-semibold">Correo:</span>
+                  pedro@empresa.com
+                </p>
+                <p>
+                  <span className="font-semibold">Contraseña:</span>{' '}
+                  Password123!
+                </p>
+              </div>
+            </details>
+          </section>
 
           <form
             onSubmit={handleSubmit(onSubmit)}
